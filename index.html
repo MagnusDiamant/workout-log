@@ -160,21 +160,40 @@
 <script>
 /* ---------- program ---------- */
 const PROGRAM = {
-  gymA: { name:"Gym A", sub:"Full body \u00b7 ~40 min", exercises:[
+  fb1: { name:"Day 1 \u00b7 Squat", sub:"Heavy squat \u00b7 bench \u00b7 pull-ups \u00b7 OHP", exercises:[
+    {n:"Squat", t:"3 \u00d7 5\u20138", note:"Heavy day. 2 warm-up sets, ~3 min rest. Stop 1\u20132 reps short of failure.", bw:false, def:70},
+    {n:"Bench press", t:"3 \u00d7 6\u201310", note:"~2 min rest.", bw:false, def:60},
+    {n:"Pull-ups", t:"3 \u00d7 near max", note:"Full bodyweight. Stop 1 rep before failure.", bw:true, def:0},
+    {n:"Overhead press", t:"2 \u00d7 8\u201310", note:"Strict, brace hard. Swap for lateral raises if shoulders ache.", bw:false, def:40},
+  ]},
+  fb2: { name:"Day 2 \u00b7 Hinge", sub:"Heavy deadlift \u00b7 incline press \u00b7 pulldown \u00b7 split squat", exercises:[
+    {n:"Trap bar deadlift", t:"3 \u00d7 5", note:"Heavy day. 2 warm-up sets, ~3 min rest.", bw:false, def:85},
+    {n:"Incline dumbbell press", t:"3 \u00d7 8\u201312", note:"Weight is per dumbbell.", bw:false, def:20},
+    {n:"Lat pulldown / chin-ups", t:"3 \u00d7 8\u201312", note:"Chin-ups if feeling strong; pulldown if not.", bw:false, def:55},
+    {n:"Bulgarian split squat", t:"2 \u00d7 8\u201310 /leg", note:"Weight per hand/goblet. Slow lowering.", bw:false, def:16},
+  ]},
+  fb3: { name:"Day 3 \u00b7 Light", sub:"Home-friendly \u00b7 front squat \u00b7 dips \u00b7 row \u00b7 KB press", exercises:[
+    {n:"Front squat / goblet split squat", t:"3 \u00d7 8\u201312", note:"Lighter day. Keep 2\u20133 reps in reserve.", bw:false, def:50},
+    {n:"Dips / push-ups", t:"3 \u00d7 8\u201315", note:"Push-ups at home. Elevate feet or add backpack to progress.", bw:true, def:0},
+    {n:"One-arm row / chest-supported row", t:"3 \u00d7 10\u201312", note:"KB row at home, chest-supported at gym.", bw:false, def:16},
+    {n:"KB press", t:"2 \u00d7 10\u201312 /arm", note:"Clean to rack, press strict.", bw:false, def:16},
+  ]},
+  /* legacy program, kept so old history still displays */
+  gymA: { name:"Gym A (old)", sub:"Full body \u00b7 ~40 min", exercises:[
     {n:"Squat", t:"3 \u00d7 6\u201310", note:"2 warm-up sets first. ~2\u20133 min rest.", bw:false, def:60},
     {n:"Bench press", t:"3 \u00d7 6\u201310", note:"~2 min rest.", bw:false, def:60},
     {n:"Cable / chest-supported row", t:"3 \u00d7 8\u201312", note:"Squeeze, control the negative.", bw:false, def:50},
     {n:"Romanian deadlift", t:"2 \u00d7 8\u201312", note:"Hinge, soft knees.", bw:false, def:60},
     {n:"Curls + pushdowns (optional)", t:"2 \u00d7 10\u201315", note:"Superset, only if time allows.", bw:false, def:12},
   ]},
-  gymB: { name:"Gym B", sub:"Full body \u00b7 ~40 min", exercises:[
+  gymB: { name:"Gym B (old)", sub:"Full body \u00b7 ~40 min", exercises:[
     {n:"Deadlift (trap bar / conv.)", t:"3 \u00d7 5", note:"2 warm-up sets. ~3 min rest.", bw:false, def:90},
     {n:"Overhead press", t:"3 \u00d7 6\u201310", note:"Strict, brace hard.", bw:false, def:35},
     {n:"Pull-ups / lat pulldown", t:"3 \u00d7 6\u201312", note:"Add weight past 3\u00d712.", bw:true, def:0},
     {n:"Lunges / leg press", t:"2 \u00d7 10\u201312", note:"Per leg for lunges.", bw:false, def:20},
     {n:"Lat raises + face pulls (optional)", t:"2 \u00d7 12\u201315", note:"Superset. Shoulders = wider frame.", bw:false, def:8},
   ]},
-  home: { name:"Home", sub:"Pull-up bar + 16 kg KB \u00b7 ~30 min", exercises:[
+  home: { name:"Home (old)", sub:"Pull-up bar + 16 kg KB \u00b7 ~30 min", exercises:[
     {n:"Pull-ups", t:"4 \u00d7 max", note:"Leave 1 in the tank. Backpack past 4\u00d710.", bw:true, def:0},
     {n:"Bulgarian split squat", t:"3 \u00d7 10\u201315 /leg", note:"Goblet hold, 3-sec lowering.", bw:false, def:16},
     {n:"Push-up variation", t:"3 \u00d7 max\u22121", note:"Elevate feet \u2192 load backpack.", bw:true, def:0},
@@ -276,7 +295,7 @@ function render(){
 function pickerView(){
   let h = `<div class="pick">`;
   if(state.active){ /* handled in sessionView */ }
-  for(const key of ["gymA","gymB","home"]){
+  for(const key of ["fb1","fb2","fb3"]){
     const p=PROGRAM[key];
     const count = state.history.filter(x=>x.key===key).length;
     h += `<button onclick="startSession('${key}')">
